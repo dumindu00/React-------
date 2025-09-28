@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import Form from "./Form";
+import List from "./List";
+import Table from "./Table";
 
 function App() {
 
@@ -13,7 +15,6 @@ function App() {
       try {
             const response = await fetch(`${API_URL}${reqType}`)
             const data = await response.json()
-            console.log(data)
             setItems(data);
 
       } catch (error) {
@@ -30,6 +31,11 @@ function App() {
   return (
     <div className="App">
         <Form reqType={reqType} setReqType={setReqType} />
+        {/* <List items={items} /> */}
+        <Table
+          items={items}
+        />
+
     </div>
   );
 }
